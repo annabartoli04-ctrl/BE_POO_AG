@@ -227,6 +227,7 @@ void ParkingManager::manageApproach(){
         parkingSpace.setStatus(true); //Marked as ocupied
         led.setStatus(false);
         led.update();
+		chargingStation.setChargingStatus(true); // Start charging.
     }
 
     // If the car is approaching (between 5 and 50 cm).
@@ -282,6 +283,7 @@ void ParkingManager::manageDeparture(){
         buzzer.update();
 
         // Mark the parking space as free.
+		
         parkingSpace.setStatus(false);
 
         // Turn ON the LED.
@@ -290,6 +292,7 @@ void ParkingManager::manageDeparture(){
 
         // Reset the previous distance for the next vehicle.
         previousDistance = 5.0;
+		return;
     }
 
     // If the car is moving away.
